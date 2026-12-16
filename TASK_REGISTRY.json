@@ -12,12 +12,12 @@
         "@inventory/branches"
       ],
       "acceptance": "Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
+      "owner": "github-ops",
+      "session": "github-ops-f54a0ba0-4245",
+      "status": "CLAIMED",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-16T11:22:58+00:00",
+      "updated": "2026-12-16T12:58:10+00:00",
       "note": "",
       "reference": "Legacy OC-010; read-only inventory"
     },
@@ -398,6 +398,13 @@
       "actor": "warwick",
       "action": "add",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T12:58:10+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "claim",
+      "detail": "github-ops-f54a0ba0-4245"
     }
   ]
 }
