@@ -11,7 +11,7 @@ Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.
 - Latest evidence: none
 
 ### OC-002 — Desktop dev profile race — PR #11
-- [ ] Claim — unassigned · READY · lane repo-lead
+- [x] Claim — repo-lead · CLAIMED · lane repo-lead
 - [ ] Done
 - Repository: walladanger/opencode; scope: packages/desktop; dependencies: none
 - Acceptance: Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.
