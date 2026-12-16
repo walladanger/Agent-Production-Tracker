@@ -3,7 +3,7 @@
 Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.py.
 
 ### OC-M-001 — Active branch and PR inventory
-- [x] Claim — github-ops · CLAIMED · lane github-ops
+- [x] Claim — github-ops · REVIEW · lane github-ops
 - [ ] Done
 - Repository: walladanger/opencode; scope: @inventory/branches; dependencies: none
 - Acceptance: Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.

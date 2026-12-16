@@ -14,10 +14,21 @@
       "acceptance": "Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.",
       "owner": "github-ops",
       "session": "github-ops-f54a0ba0-4245",
-      "status": "CLAIMED",
-      "candidates": [],
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "github-ops",
+          "session": "github-ops-f54a0ba0-4245",
+          "pr": null,
+          "sha": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433",
+          "evidence": "dev@942b7dcb0 (fork of anomalyco/opencode, 34 ahead/6597 behind upstream dev, diverged). 2470 branches mostly inherited upstream. 3 open PRs to dev: #11 fix/desktop-dev-profile-race@04a98b0 non-draft MERGEABLE/CLEAN packages/desktop/script/dev.ts+dev-profile.ts+test; #12 chore-fork-ci@ea02677 draft MERGEABLE/CLEAN 9 .github/workflows; #13 fork-ci-layout@7024a5e draft MERGEABLE/CLEAN 6 workflows + packages/app/src/composer/editor/editor.tsx. No checks on any PR branch (manual-only Actions). reviewDecision empty all.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-16T12:58:10+00:00",
+      "updated": "2026-12-16T13:25:49+00:00",
       "note": "",
       "reference": "Legacy OC-010; read-only inventory"
     },
@@ -412,6 +423,13 @@
       "actor": "repo-lead",
       "action": "claim",
       "detail": "repo-lead-0a5421d0-8cba-4a99"
+    },
+    {
+      "at": "2026-12-16T13:25:49+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "report",
+      "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"
     }
   ]
 }
