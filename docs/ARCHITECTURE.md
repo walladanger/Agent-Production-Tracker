@@ -1,0 +1,15 @@
+# Architecture and trust boundaries
+
+The central GitHub repository has a source branch (`main`) and an independent permanent coordination branch (`production-state`). `TASK_REGISTRY.json` is canonical; all human views and the JSONL history are regenerated from that state atomically. Each mutation starts from the current remote head and pushes a descendant without force. Git's ref update is the concurrency gate. Two agents racing from the same base cannot both successfully push their divergent claims. Refresh/reapply the operation against the latest state after a rejected push. The post-push claim confirmation also checks the role/session still matches. Reserve before coding; quality selection happens later at audit. An interrupted process may have pushed before its output was lost: inspect the remote, never blindly retry or start work.
+
+## What is enforced by the CLI
+
+Unique IDs; parity/M lane; explicit role and session ownership; dependency completion; one actively implementing task per worker; declared scope conflicts; duplicate task titles; cross-task PR reuse; candidate preservation; audit gate and weighted score; all-current-candidate audit before selection; separate owner approval; exact recorded SHAs; reopen/release history; no automatic stale reassignment. Live dashboard and Markdown are generated views. The GitHub CLI integration is read-only. The controller never calls a merge API or runs deployment or compilation workflows.
+
+## What is not enforced
+
+This is a lightweight cooperative workflow tool, not a hostile multi-tenant authorization service. Actor strings are not authentication; anyone with direct write access to the state branch could bypass CLI checks. Use separate identities and least-privilege GitHub permissions; protect integration branches and disable force pushes/deletions on the coordination branch where permitted. If stronger guarantees are needed, put state writes behind a trusted authenticated service and restrict direct writes. The controller does not infer semantic code overlap, prove CI results, prove independent audit, merge PRs, install into OpenBot or send prompts to external agents. It records evidence and supports live PR inspection through `gh`. Verify latest target and head before approval and merge, and rerun checks if changed. No credentials, tokens, private code/logs or personal data in public registry. No background service is required; dashboard refreshes only when running and viewed. No automatic compilation or publishing workflows are installed.
+
+## Evolution
+
+An OpenBot-native production panel can embed the existing read-only dashboard and call the CLI through a narrow, authenticated action adapter. Add explicit role identity, remote permissions, task selection, review/approval controls, and integration tests against actual OpenBot sessions before calling that integration complete. Avoid maintaining a second authoritative queue. Existing repositories link to the central registry; local repo-specific AGENTS.md remains applicable.

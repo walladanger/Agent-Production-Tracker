@@ -1,0 +1,3 @@
+# Verification
+
+Implemented using Python standard library and Git. Tests exercise actual state transitions and real local bare Git remotes, not mocked claims. Eight additional hardening tests were run before fixes and failed as expected; after implementation the full suite passed (24 tests). Run `python -m unittest discover -s tests -v` from the root. Local tests do not establish actual OpenBot interoperability, live GitHub CLI auth, protected branch configuration, independent review of target code, or target CI passing. The browser dashboard is a generated read-only HTML view; inspect it on the workstation. No release, compile or deployment workflows were added.

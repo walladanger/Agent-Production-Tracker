@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Reserve tasks atomically; choose code by quality</title><desc id="desc">Plan, assign lanes, confirm remote task claim, code in independent worktrees, test, submit candidates, compare independent audit, choose best eligible candidate, owner approves and verifies integration. Failed reviews return to repair.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8795a8"/></marker></defs>
+<rect width="1000" height="620" rx="20" fill="#11151c"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle"><text x="500" y="36" font-size="12" font-weight="700" letter-spacing="3" fill="#9aa8ba">QUALITY OVER SPEED / PRODUCTION FLOW</text>
+<rect x="250" y="54" width="500" height="62" rx="12" fill="#232b37" stroke="#64748b"/><text x="500" y="81" font-size="19" font-weight="700" fill="#f1f4f9">Plan → allocate stable task IDs</text><text x="500" y="102" font-size="13" fill="#b9c5d7">Even · odd · maintenance</text>
+<path d="M500 116V139" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="145" width="500" height="65" rx="12" fill="#232b37" stroke="#64748b"/><text x="500" y="171" font-size="19" font-weight="700" fill="#f1f4f9">Reserve in the central GitHub registry</text><text x="500" y="192" font-size="13" fill="#b9c5d7">Remote push + owner/session verification before coding</text>
+<path d="M750 177H781" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="790" y="145" width="190" height="65" rx="12" fill="#39262b" stroke="#ae656a"/><text x="885" y="172" font-size="15" font-weight="700" fill="#f5a7ad">Claim rejected?</text><text x="885" y="192" font-size="12" fill="#e1c5c8">Refresh and choose again</text>
+<path d="M500 210V229H260V251M500 229H740V251" fill="none" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="45" y="257" width="430" height="73" rx="12" fill="#30271c" stroke="#aa7938"/><rect x="525" y="257" width="430" height="73" rx="12" fill="#17322f" stroke="#418f83"/>
+<g font-size="18" font-weight="700" fill="#f1f4f9"><text x="260" y="284">Repo Lead · separate worktree</text><text x="740" y="284">Lead Programmer · separate worktree</text></g><g font-size="13" fill="#c9d1dd"><text x="260" y="307">Implement · regression tests · PR evidence</text><text x="740" y="307">Implement · regression tests · PR evidence</text></g>
+<path d="M260 330V350H740M740 330V350M500 350V373" fill="none" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="379" width="500" height="70" rx="12" fill="#233a36" stroke="#4c9a87"/><text x="500" y="404" font-size="19" font-weight="700" fill="#e9f6f2">Independent audit · compare all candidates</text><text x="500" y="425" font-size="13" fill="#b9d5ce">Correctness · security · tests · quality · performance · docs</text><text x="500" y="440" font-size="12" fill="#b9d5ce">No score for speed; hard gate failures disqualify</text>
+<path d="M250 414H128V336" fill="none" stroke="#8795a8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)"/><text x="124" y="443" font-size="12" fill="#f2b5b5">Repair failed review</text>
+<path d="M500 449V472" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="478" width="500" height="54" rx="12" fill="#232b37" stroke="#64748b"/><text x="500" y="501" font-size="18" font-weight="700" fill="#f1f4f9">Warwick approves best eligible candidate</text><text x="500" y="520" font-size="12" fill="#b9c5d7">No automatic merge</text>
+<path d="M500 532V553" stroke="#8795a8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="559" width="500" height="43" rx="10" fill="#233a36" stroke="#4c9a87"/><text x="500" y="586" font-size="17" font-weight="700" fill="#e9f6f2">Verify integration → mark DONE → next task</text>
+<rect x="20" y="54" width="210" height="67" rx="12" fill="#352125" stroke="#aa565c"/><text x="125" y="78" font-size="15" font-weight="700" fill="#ffb1b1">GitHub Ops</text><text x="125" y="98" font-size="12" fill="#e1c5c8">M-series support throughout</text><text x="125" y="112" font-size="11" fill="#e1c5c8">Inventory · logs · test evidence</text></g></svg>

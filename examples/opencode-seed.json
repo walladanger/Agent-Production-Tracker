@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "OC-M-001": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Active branch and PR inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/branches"
+      ],
+      "acceptance": "Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-010; read-only inventory"
+    },
+    "OC-002": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Desktop dev profile race — PR #11",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "packages/desktop"
+      ],
+      "acceptance": "Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-110; https://github.com/walladanger/opencode/pull/11; fix/desktop-dev-profile-race; verify current paths"
+    },
+    "OC-001": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Composer and CI repairs — PR #13",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [],
+      "scope": [
+        "packages/app",
+        ".github/workflows"
+      ],
+      "acceptance": "Verify current composer layout, runner compatibility, browser and Rust failures; preserve coverage; record actual checks.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-120; https://github.com/walladanger/opencode/pull/13; fork-ci-layout; verify paths"
+    },
+    "OC-003": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Fork CI consolidation — PR #12",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-001"
+      ],
+      "scope": [
+        ".github/workflows"
+      ],
+      "acceptance": "Reconcile PR #13 workflow changes first; preserve security and required code-quality coverage; do not enable unauthorized compile/release/deploy.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-130; https://github.com/walladanger/opencode/pull/12; chore-fork-ci"
+    },
+    "OC-004": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Subagent recovery",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@pending/subagent-recovery"
+      ],
+      "acceptance": "Confirm branch/PR, refine actual paths; test failures, cancellation, restart and recovery.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-210; exact branch to verify"
+    },
+    "OC-005": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Durable subagent links",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-M-001",
+        "OC-004"
+      ],
+      "scope": [
+        "@pending/subagent-links"
+      ],
+      "acceptance": "Refine actual paths; verify persistence, restart and stale link recovery; avoid duplicate recovery code.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-220; exact branch to verify"
+    },
+    "OC-006": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Background agent restart and recovery",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001",
+        "OC-004"
+      ],
+      "scope": [
+        "@pending/background-recovery"
+      ],
+      "acceptance": "Refine actual paths and branch; test checkpoint, restart, cancel, cleanup and recovery.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-230; exact branch to verify"
+    },
+    "OC-007": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Context budgeting",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@pending/context"
+      ],
+      "acceptance": "Refine actual paths; verify limits, overflow, compaction and regression coverage.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-240; exact branch to verify"
+    },
+    "OC-008": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Right-pane subagent interface",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001",
+        "OC-001"
+      ],
+      "scope": [
+        "@pending/right-pane"
+      ],
+      "acceptance": "Refine actual paths; verify layout, switching, state, and existing UI appearance.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-250; exact branch to verify"
+    },
+    "OC-M-002": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Remaining branch and missing PR catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@inventory/missing-prs"
+      ],
+      "acceptance": "Identify meaningful unmerged branches lacking PRs; propose one scoped coding task per branch; do not open redundant upstream PRs.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-300; report to commander"
+    },
+    "OC-M-003": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Final audit logistics and evidence catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/audit"
+      ],
+      "acceptance": "Gather actual PR URLs, exact SHAs, check results, test evidence and outstanding findings; route to ChatGPT; never mark independent audit as performed by GitHub Ops.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-400; repeat with new numbered maintenance tasks as needed"
+    },
+    "OC-M-004": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Dependency and license inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/deps"
+      ],
+      "acceptance": "Catalog manifests, lockfiles and versions; report potential outdated or risky dependencies without changing production dependencies.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    },
+    "OC-M-005": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Test and diagnostic catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/tests"
+      ],
+      "acceptance": "Catalog existing test commands, coverage areas and CI failures; run only authorized existing checks; record exit codes.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    },
+    "OC-M-006": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Documentation and coding standards inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/docs"
+      ],
+      "acceptance": "Catalog documentation gaps, existing lint commands and repeated code candidates; report only unless a documentation PR is assigned.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-001",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-002",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-001",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-003",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-004",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-005",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-006",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-007",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-008",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-002",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-003",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-004",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-005",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-006",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    }
+  ]
+}
