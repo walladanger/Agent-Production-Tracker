@@ -11,12 +11,12 @@ Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.
 - Latest evidence: none
 
 ### OC-002 — Desktop dev profile race — PR #11
-- [x] Claim — repo-lead · IMPLEMENTING · lane repo-lead
+- [x] Claim — repo-lead · TESTING · lane repo-lead
 - [ ] Done
 - Repository: walladanger/opencode; scope: packages/desktop; dependencies: none
 - Acceptance: Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.
 - Reference: Legacy OC-110; https://github.com/walladanger/opencode/pull/11; fix/desktop-dev-profile-race; verify current paths
-- Latest evidence: Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests.
+- Latest evidence: Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit.
 
 ### OC-003 — Fork CI consolidation — PR #12
 - [ ] Claim — unassigned · WAITING · lane lead-programmer
