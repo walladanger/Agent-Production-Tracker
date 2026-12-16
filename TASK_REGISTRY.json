@@ -45,11 +45,11 @@
       "acceptance": "Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.",
       "owner": "repo-lead",
       "session": "repo-lead-0a5421d0-8cba-4a99",
-      "status": "CLAIMED",
+      "status": "IMPLEMENTING",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-16T13:24:45+00:00",
-      "note": "",
+      "updated": "2026-12-16T13:27:46+00:00",
+      "note": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests.",
       "reference": "Legacy OC-110; https://github.com/walladanger/opencode/pull/11; fix/desktop-dev-profile-race; verify current paths"
     },
     "OC-001": {
@@ -430,6 +430,13 @@
       "actor": "github-ops",
       "action": "report",
       "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"
+    },
+    {
+      "at": "2026-12-16T13:27:46+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "IMPLEMENTING",
+      "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."
     }
   ]
 }
