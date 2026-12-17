@@ -1,0 +1,20 @@
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-001", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-002", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-001", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-003", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-004", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-005", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-006", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-007", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-008", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-002", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-003", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-004", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-005", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-006", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T12:58:10+00:00", "task": "OC-M-001", "actor": "github-ops", "action": "claim", "detail": "github-ops-f54a0ba0-4245"}
+{"at": "2026-12-16T13:24:45+00:00", "task": "OC-002", "actor": "repo-lead", "action": "claim", "detail": "repo-lead-0a5421d0-8cba-4a99"}
+{"at": "2026-12-16T13:25:49+00:00", "task": "OC-M-001", "actor": "github-ops", "action": "report", "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"}
+{"at": "2026-12-16T13:27:46+00:00", "task": "OC-002", "actor": "repo-lead", "action": "IMPLEMENTING", "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."}
+{"at": "2026-12-16T13:38:57+00:00", "task": "OC-002", "actor": "repo-lead", "action": "TESTING", "detail": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit."}
+{"at": "2026-12-16T13:39:55+00:00", "task": "OC-002", "actor": "repo-lead", "action": "submit", "detail": "946891ad702396886ee2c82936ef1f2182e94e09"}

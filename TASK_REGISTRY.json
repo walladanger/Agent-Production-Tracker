@@ -12,12 +12,23 @@
         "@inventory/branches"
       ],
       "acceptance": "Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
-      "candidates": [],
+      "owner": "github-ops",
+      "session": "github-ops-f54a0ba0-4245",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "github-ops",
+          "session": "github-ops-f54a0ba0-4245",
+          "pr": null,
+          "sha": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433",
+          "evidence": "dev@942b7dcb0 (fork of anomalyco/opencode, 34 ahead/6597 behind upstream dev, diverged). 2470 branches mostly inherited upstream. 3 open PRs to dev: #11 fix/desktop-dev-profile-race@04a98b0 non-draft MERGEABLE/CLEAN packages/desktop/script/dev.ts+dev-profile.ts+test; #12 chore-fork-ci@ea02677 draft MERGEABLE/CLEAN 9 .github/workflows; #13 fork-ci-layout@7024a5e draft MERGEABLE/CLEAN 6 workflows + packages/app/src/composer/editor/editor.tsx. No checks on any PR branch (manual-only Actions). reviewDecision empty all.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-16T11:22:58+00:00",
+      "updated": "2026-12-16T13:25:49+00:00",
       "note": "",
       "reference": "Legacy OC-010; read-only inventory"
     },
@@ -32,13 +43,24 @@
         "packages/desktop"
       ],
       "acceptance": "Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
-      "candidates": [],
+      "owner": "repo-lead",
+      "session": "repo-lead-0a5421d0-8cba-4a99",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "repo-lead-0a5421d0-8cba-4a99",
+          "pr": "https://github.com/walladanger/opencode/pull/11",
+          "sha": "946891ad702396886ee2c82936ef1f2182e94e09",
+          "evidence": "PR #11 updated on fix/desktop-dev-profile-race (base dev 942b7dcb0d). Root cause: locked dev profile launches reused/deleted a shared clone; launcher identity drift could miss fork profile. Fix: atomic mkdtemp clone per launch, VACUUM INTO drafts + UI state copy, exit/failure cleanup, stale unlocked clone pruning, and launcher profile from resolveIdentity(local,false). Files: packages/desktop/script/dev.ts, dev-profile.ts, dev-profile.test.ts. Verification: bun test script/dev-profile.test.ts src/main/identity.test.ts --timeout 30000 --rerun-each 5 -> 90 pass, 0 fail; bun typecheck -> no errors in 3816 files/2 projects; prettier --check + oxlint on changed files clean; bun script/lint-changed.ts origin/dev -> 0 problems in 3 changed files. Actual Windows desktop smoke: bun script/dev.ts --build-server -> userData com.walladanger.opencode.dev, AUMID com.walladanger.opencode.local; 2nd and 3rd concurrent launches created distinct temp clones with copied drafts/settings and reused live server; killing those Electron instances removed both clones. CI: no checks reported on new head (statusCheckRollup empty); prior failing lint:changed fixed. Limitation: stale pruning only removes unlocked clones older than 24h. Next: independent audit/review; no merge performed.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-16T11:22:58+00:00",
-      "note": "",
+      "updated": "2026-12-16T13:39:55+00:00",
+      "note": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit.",
       "reference": "Legacy OC-110; https://github.com/walladanger/opencode/pull/11; fix/desktop-dev-profile-race; verify current paths"
     },
     "OC-001": {
@@ -398,6 +420,48 @@
       "actor": "warwick",
       "action": "add",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T12:58:10+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "claim",
+      "detail": "github-ops-f54a0ba0-4245"
+    },
+    {
+      "at": "2026-12-16T13:24:45+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "repo-lead-0a5421d0-8cba-4a99"
+    },
+    {
+      "at": "2026-12-16T13:25:49+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "report",
+      "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"
+    },
+    {
+      "at": "2026-12-16T13:27:46+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "IMPLEMENTING",
+      "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."
+    },
+    {
+      "at": "2026-12-16T13:38:57+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit."
+    },
+    {
+      "at": "2026-12-16T13:39:55+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "946891ad702396886ee2c82936ef1f2182e94e09"
     }
   ]
 }
