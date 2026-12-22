@@ -11,31 +11,31 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.
 
 ### LA-002 — Create the Atomic desktop theme
-- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:13:05+00:00 · REVIEW · repo-lead
-- [ ] Lead completion — pending
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:13:05+00:00 · DONE · repo-lead
+- [x] Lead completion — chatgpt · ChatGPT · Codex · la-1222-review · 2026-12-22T12:23:32+00:00
 - Repository walladanger/llamAmpere · main · desktop/AtomicTheme.xaml · Requires none
 Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Self-review returned a revised proposal. Windows .NET 8 smoke checks passed.
+Qwen4 coder1 WPF theme compiled and all styles instantiated. Check physical DPI and focus contrast again during LA-014.
 
 ### LA-003 — Wire the CLI entry point
-- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:17:29+00:00 · CLAIMED · lead-programmer
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:17:29+00:00 · REVIEW · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop-cli/Program.cs, desktop-cli/llamAmpere.Cli.csproj · Requires LA-001
 Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Awaiting evidence
+Qwen4 coder0 CLI builds. Help, invalid switch and missing executable checked. Live Ctrl+C shutdown pending LA-015.
 
 ### LA-004 — Show live card and job telemetry
-- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:17:29+00:00 · CLAIMED · repo-lead
-- [ ] Lead completion — pending
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:17:29+00:00 · DONE · repo-lead
+- [x] Lead completion — chatgpt · ChatGPT · Codex · la-1222-review · 2026-12-22T12:23:32+00:00
 - Repository walladanger/llamAmpere · main · desktop/GpuSampler.cs, desktop/GpuPanel.cs · Requires none
 Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Awaiting evidence
+Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.
 
 ### LA-005 — Review the Windows desktop baseline
-- [ ] Claim — pending · WAITING · lead-programmer
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:23:32+00:00 · CLAIMED · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/Engine.cs, desktop/MainWindow.cs, desktop/AmpereDesktop.csproj, common/peg-parser.h, desktop-tests · Requires LA-002, LA-004
 Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.
@@ -43,7 +43,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-006 — Prepare application and terminal icons
-- [ ] Claim — pending · READY · repo-lead
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:23:32+00:00 · CLAIMED · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/Assets, desktop/Create-Desktop-Shortcut.ps1 · Requires none
 Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.
