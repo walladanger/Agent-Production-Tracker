@@ -561,7 +561,7 @@
       "acceptance": "Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.",
       "owner": "lead-programmer",
       "session": "la-1222-gpu0",
-      "status": "REVIEW",
+      "status": "DONE",
       "candidates": [
         {
           "actor": "lead-programmer",
@@ -569,14 +569,26 @@
           "pr": "https://github.com/walladanger/llamAmpere/pull/9",
           "sha": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
           "evidence": "Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately.",
-          "audit": null,
+          "audit": {
+            "scores": {
+              "correctness": 90,
+              "architecture": 91,
+              "security": 91,
+              "tests": 82,
+              "performance": 90,
+              "documentation": 81
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
+            "score": 88.75
+          },
           "competing": false,
           "superseded": false
         }
       ],
       "approval": null,
-      "updated": "2026-12-22T12:28:36+00:00",
-      "note": "Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately.",
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
       "lead_review": true,
       "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
       "claim_record": {
@@ -585,6 +597,14 @@
         "model": "Qwen4-35B-A3B Q4_K_M",
         "harness": "Unsloth MCP stdio / coder0",
         "at": "2026-12-22T12:23:32+00:00"
+      },
+      "accepted_head": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
       }
     },
     "LA-006": {
@@ -601,7 +621,7 @@
       "acceptance": "Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.",
       "owner": "repo-lead",
       "session": "la-1222-gpu1",
-      "status": "REVIEW",
+      "status": "DONE",
       "candidates": [
         {
           "actor": "repo-lead",
@@ -609,14 +629,26 @@
           "pr": "https://github.com/walladanger/llamAmpere/pull/10",
           "sha": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
           "evidence": "Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox.",
-          "audit": null,
+          "audit": {
+            "scores": {
+              "correctness": 90,
+              "architecture": 91,
+              "security": 91,
+              "tests": 82,
+              "performance": 90,
+              "documentation": 81
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
+            "score": 88.75
+          },
           "competing": false,
           "superseded": false
         }
       ],
       "approval": null,
-      "updated": "2026-12-22T12:28:36+00:00",
-      "note": "Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox.",
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
       "lead_review": true,
       "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
       "claim_record": {
@@ -625,6 +657,14 @@
         "model": "Qwen4-35B-A3B Q4_K_M",
         "harness": "Unsloth MCP stdio / coder1",
         "at": "2026-12-22T12:23:32+00:00"
+      },
+      "accepted_head": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
       }
     },
     "LA-007": {
@@ -640,15 +680,22 @@
         "desktop/SessionPool.cs"
       ],
       "acceptance": "Reserve GPUs and ports atomically across three instances. Reject overlaps with paired mode, handle startup failures and release reservations when processes exit. Exercise collisions and independent shutdown using test doubles.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "CLAIMED",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
+      "updated": "2026-12-22T12:30:26+00:00",
       "note": "",
       "lead_review": true,
-      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
     },
     "LA-008": {
       "repo": "walladanger/llamAmpere",
@@ -663,15 +710,22 @@
         "desktop/ModelLibrary.cs"
       ],
       "acceptance": "Scan user-selected paths asynchronously, excluding projector and draft files from primary models. Group split GGUFs and report missing shards. Preserve original files and test cancellation, access errors and duplicate roots.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "CLAIMED",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
+      "updated": "2026-12-22T12:30:26+00:00",
       "note": "",
       "lead_review": true,
-      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
     },
     "LA-009": {
       "repo": "walladanger/llamAmpere",
@@ -758,11 +812,22 @@
       "acceptance": "Separate upstream runtime claims from local preview status. Add a branded hero, an actual rendered screenshot, reproducible launch instructions and a source-linked historical benchmark chart. Check links and redact identifiers. Do not benchmark or upload results.",
       "owner": "repo-lead",
       "session": "la-1222-gpu1",
-      "status": "CLAIMED",
-      "candidates": [],
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/11",
+          "sha": "06ffe44022d16555c79197328f617fa9fe9e66e0",
+          "evidence": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-22T12:28:36+00:00",
-      "note": "",
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment.",
       "lead_review": true,
       "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
       "claim_record": {
@@ -1348,6 +1413,94 @@
         "model": "Qwen4-35B-A3B Q4_K_M",
         "harness": "Unsloth MCP stdio / coder1",
         "at": "2026-12-22T12:28:36+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-012",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment."
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-012",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "06ffe44022d16555c79197328f617fa9fe9e66e0"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "d1d6450a1003f9ac7e1f4c4cf31357540351e438"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      },
+      "head": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
+      "worker": "lead-programmer"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "c83488c36412e14ea42f35c98af6eb7639c37f5b"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      },
+      "head": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
+      "worker": "repo-lead"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-007",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-008",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:30:26+00:00"
       }
     }
   ]

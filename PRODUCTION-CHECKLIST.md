@@ -35,23 +35,23 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.
 
 ### LA-005 — Review the Windows desktop baseline
-- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:23:32+00:00 · REVIEW · lead-programmer
-- [ ] Lead completion — pending
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:23:32+00:00 · DONE · lead-programmer
+- [x] Lead completion — chatgpt · ChatGPT · Codex · la-1222-review · 2026-12-22T12:30:26+00:00
 - Repository walladanger/llamAmpere · main · desktop/Engine.cs, desktop/MainWindow.cs, desktop/AmpereDesktop.csproj, common/peg-parser.h, desktop-tests · Requires LA-002, LA-004
 Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately.
+Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.
 
 ### LA-006 — Prepare application and terminal icons
-- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:23:32+00:00 · REVIEW · repo-lead
-- [ ] Lead completion — pending
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:23:32+00:00 · DONE · repo-lead
+- [x] Lead completion — chatgpt · ChatGPT · Codex · la-1222-review · 2026-12-22T12:30:26+00:00
 - Repository walladanger/llamAmpere · main · desktop/Assets, desktop/Create-Desktop-Shortcut.ps1 · Requires none
 Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox.
+Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.
 
 ### LA-007 — Validate independent model servers
-- [ ] Claim — pending · WAITING · lead-programmer
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:30:26+00:00 · CLAIMED · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/SessionPool.cs · Requires LA-005
 Reserve GPUs and ports atomically across three instances. Reject overlaps with paired mode, handle startup failures and release reservations when processes exit. Exercise collisions and independent shutdown using test doubles.
@@ -59,7 +59,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-008 — Build the model library
-- [ ] Claim — pending · WAITING · repo-lead
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:30:26+00:00 · CLAIMED · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/ModelLibrary.cs · Requires LA-005
 Scan user-selected paths asynchronously, excluding projector and draft files from primary models. Group split GGUFs and report missing shards. Preserve original files and test cancellation, access errors and duplicate roots.
@@ -67,7 +67,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-009 — Expose supported inference controls
-- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Claim — pending · READY · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/RuntimeOptions.cs · Requires LA-005
 Inspect actual server help for supported cache, context, offload, preset, vision and draft options. Reject conflicts, estimate memory headroom and show the exact argument list without secrets. Test unsupported flags.
@@ -75,7 +75,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-010 — Complete the chat and log views
-- [ ] Claim — pending · WAITING · repo-lead
+- [ ] Claim — pending · READY · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/ChatView.xaml, desktop/ChatView.xaml.cs · Requires LA-005
 Add streaming responses, stop, copy, model identity and local transcript export. Avoid recording prompts in diagnostic logs. Verify interrupted streams, empty replies and disconnects.
@@ -83,7 +83,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-011 — Restore the CUDA build
-- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Claim — pending · READY · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · scripts/windows-build.ps1 · Requires LA-005
 Reproduce an x64 Release build with the supported compiler and SM86, record the exact revision and last failed target. Validate initialization separately per GPU and paired mode, without speed tests. Never pass off the CPU preview as CUDA.
@@ -91,12 +91,12 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-012 — Publish the repository landing page
-- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:28:36+00:00 · CLAIMED · repo-lead
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:28:36+00:00 · REVIEW · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · README.md, docs/desktop, docs/media · Requires none
 Separate upstream runtime claims from local preview status. Add a branded hero, an actual rendered screenshot, reproducible launch instructions and a source-linked historical benchmark chart. Check links and redact identifiers. Do not benchmark or upload results.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Awaiting evidence
+Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment.
 
 ### LA-013 — Package and verify Windows distribution
 - [ ] Claim — pending · WAITING · lead-programmer
