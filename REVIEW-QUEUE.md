@@ -19,3 +19,9 @@ Score excludes speed. Gate failures disqualify. All competing candidates preserv
 
 ## LA-004 — DONE
 - https://github.com/walladanger/llamAmpere/pull/7 `2a624f036dfb58158f01c130308daa486e324209` — repo-lead — 89.15
+
+## LA-005 — REVIEW
+- https://github.com/walladanger/llamAmpere/pull/9 `d1d6450a1003f9ac7e1f4c4cf31357540351e438` — lead-programmer — pending audit
+
+## LA-006 — REVIEW
+- https://github.com/walladanger/llamAmpere/pull/10 `c83488c36412e14ea42f35c98af6eb7639c37f5b` — repo-lead — pending audit
