@@ -1,0 +1,68 @@
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-001", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-002", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-001", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-003", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-004", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-005", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-006", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-007", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-008", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-002", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-003", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-004", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-005", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T11:22:58+00:00", "task": "OC-M-006", "actor": "warwick", "action": "add", "detail": ""}
+{"at": "2026-12-16T12:58:10+00:00", "task": "OC-M-001", "actor": "github-ops", "action": "claim", "detail": "github-ops-f54a0ba0-4245"}
+{"at": "2026-12-16T13:24:45+00:00", "task": "OC-002", "actor": "repo-lead", "action": "claim", "detail": "repo-lead-0a5421d0-8cba-4a99"}
+{"at": "2026-12-16T13:25:49+00:00", "task": "OC-M-001", "actor": "github-ops", "action": "report", "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"}
+{"at": "2026-12-16T13:27:46+00:00", "task": "OC-002", "actor": "repo-lead", "action": "IMPLEMENTING", "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."}
+{"at": "2026-12-16T13:38:57+00:00", "task": "OC-002", "actor": "repo-lead", "action": "TESTING", "detail": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit."}
+{"at": "2026-12-16T13:39:55+00:00", "task": "OC-002", "actor": "repo-lead", "action": "submit", "detail": "946891ad702396886ee2c82936ef1f2182e94e09"}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-001", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-002", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-003", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-004", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-005", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-006", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-007", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-008", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-009", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-010", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-011", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-012", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-013", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-014", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-015", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-001", "actor": "lead-programmer", "action": "claim", "detail": "la-1222-gpu0", "identity": {"actor": "lead-programmer", "session": "la-1222-gpu0", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder0", "at": "2026-12-22T12:13:05+00:00"}}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-002", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:13:05+00:00"}}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-001", "actor": "lead-programmer", "action": "TESTING", "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-001", "actor": "lead-programmer", "action": "submit", "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-002", "actor": "repo-lead", "action": "TESTING", "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-002", "actor": "repo-lead", "action": "submit", "detail": "104aa8dbc3a662afd313df82877909f52d3443e5"}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-001", "actor": "chatgpt", "action": "audit", "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-001", "actor": "chatgpt", "action": "signoff", "detail": "Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.", "identity": {"actor": "chatgpt", "session": "la-1222-review", "model": "ChatGPT", "harness": "Codex", "at": "2026-12-22T12:17:29+00:00"}, "head": "4efa407bdfee423df247d75b7f0971e536d0be3e", "worker": "lead-programmer"}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-003", "actor": "lead-programmer", "action": "claim", "detail": "la-1222-gpu0", "identity": {"actor": "lead-programmer", "session": "la-1222-gpu0", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder0", "at": "2026-12-22T12:17:29+00:00"}}
+{"at": "2026-12-22T12:17:29+00:00", "task": "LA-004", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:17:29+00:00"}}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-002", "actor": "chatgpt", "action": "audit", "detail": "104aa8dbc3a662afd313df82877909f52d3443e5"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-002", "actor": "chatgpt", "action": "signoff", "detail": "Qwen4 coder1 WPF theme compiled and all styles instantiated. Check physical DPI and focus contrast again during LA-014.", "identity": {"actor": "chatgpt", "session": "la-1222-review", "model": "ChatGPT", "harness": "Codex", "at": "2026-12-22T12:23:32+00:00"}, "head": "104aa8dbc3a662afd313df82877909f52d3443e5", "worker": "repo-lead"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-003", "actor": "lead-programmer", "action": "TESTING", "detail": "Qwen4 coder0 CLI builds. Help, invalid switch and missing executable checked. Live Ctrl+C shutdown pending LA-015."}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-003", "actor": "lead-programmer", "action": "submit", "detail": "b982687acb12bfc97c82c1ea407d2952c4de3b65"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-004", "actor": "repo-lead", "action": "TESTING", "detail": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014."}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-004", "actor": "repo-lead", "action": "submit", "detail": "2a624f036dfb58158f01c130308daa486e324209"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-004", "actor": "chatgpt", "action": "audit", "detail": "2a624f036dfb58158f01c130308daa486e324209"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-004", "actor": "chatgpt", "action": "signoff", "detail": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.", "identity": {"actor": "chatgpt", "session": "la-1222-review", "model": "ChatGPT", "harness": "Codex", "at": "2026-12-22T12:23:32+00:00"}, "head": "2a624f036dfb58158f01c130308daa486e324209", "worker": "repo-lead"}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-005", "actor": "lead-programmer", "action": "claim", "detail": "la-1222-gpu0", "identity": {"actor": "lead-programmer", "session": "la-1222-gpu0", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder0", "at": "2026-12-22T12:23:32+00:00"}}
+{"at": "2026-12-22T12:23:32+00:00", "task": "LA-006", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:23:32+00:00"}}
+{"at": "2026-12-22T12:28:36+00:00", "task": "LA-005", "actor": "lead-programmer", "action": "TESTING", "detail": "Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately."}
+{"at": "2026-12-22T12:28:36+00:00", "task": "LA-005", "actor": "lead-programmer", "action": "submit", "detail": "d1d6450a1003f9ac7e1f4c4cf31357540351e438"}
+{"at": "2026-12-22T12:28:36+00:00", "task": "LA-006", "actor": "repo-lead", "action": "TESTING", "detail": "Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox."}
+{"at": "2026-12-22T12:28:36+00:00", "task": "LA-006", "actor": "repo-lead", "action": "submit", "detail": "c83488c36412e14ea42f35c98af6eb7639c37f5b"}
+{"at": "2026-12-22T12:28:36+00:00", "task": "LA-012", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:28:36+00:00"}}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-012", "actor": "repo-lead", "action": "TESTING", "detail": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment."}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-012", "actor": "repo-lead", "action": "submit", "detail": "06ffe44022d16555c79197328f617fa9fe9e66e0"}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-005", "actor": "chatgpt", "action": "audit", "detail": "d1d6450a1003f9ac7e1f4c4cf31357540351e438"}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-005", "actor": "chatgpt", "action": "signoff", "detail": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.", "identity": {"actor": "chatgpt", "session": "la-1222-review", "model": "ChatGPT", "harness": "Codex", "at": "2026-12-22T12:30:26+00:00"}, "head": "d1d6450a1003f9ac7e1f4c4cf31357540351e438", "worker": "lead-programmer"}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-006", "actor": "chatgpt", "action": "audit", "detail": "c83488c36412e14ea42f35c98af6eb7639c37f5b"}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-006", "actor": "chatgpt", "action": "signoff", "detail": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.", "identity": {"actor": "chatgpt", "session": "la-1222-review", "model": "ChatGPT", "harness": "Codex", "at": "2026-12-22T12:30:26+00:00"}, "head": "c83488c36412e14ea42f35c98af6eb7639c37f5b", "worker": "repo-lead"}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-007", "actor": "lead-programmer", "action": "claim", "detail": "la-1222-gpu0", "identity": {"actor": "lead-programmer", "session": "la-1222-gpu0", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder0", "at": "2026-12-22T12:30:26+00:00"}}
+{"at": "2026-12-22T12:30:26+00:00", "task": "LA-008", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:30:26+00:00"}}

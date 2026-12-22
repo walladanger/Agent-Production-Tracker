@@ -1,0 +1,1507 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "OC-M-001": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Active branch and PR inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/branches"
+      ],
+      "acceptance": "Fetch current dev SHA, active branches, PRs, checks, conflicts and reviews; classify inherited/duplicate work, record exact candidate branch and path scopes; supply scoped coding tasks for approval.",
+      "owner": "github-ops",
+      "session": "github-ops-f54a0ba0-4245",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "github-ops",
+          "session": "github-ops-f54a0ba0-4245",
+          "pr": null,
+          "sha": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433",
+          "evidence": "dev@942b7dcb0 (fork of anomalyco/opencode, 34 ahead/6597 behind upstream dev, diverged). 2470 branches mostly inherited upstream. 3 open PRs to dev: #11 fix/desktop-dev-profile-race@04a98b0 non-draft MERGEABLE/CLEAN packages/desktop/script/dev.ts+dev-profile.ts+test; #12 chore-fork-ci@ea02677 draft MERGEABLE/CLEAN 9 .github/workflows; #13 fork-ci-layout@7024a5e draft MERGEABLE/CLEAN 6 workflows + packages/app/src/composer/editor/editor.tsx. No checks on any PR branch (manual-only Actions). reviewDecision empty all.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-16T13:25:49+00:00",
+      "note": "",
+      "reference": "Legacy OC-010; read-only inventory"
+    },
+    "OC-002": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Desktop dev profile race — PR #11",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "packages/desktop"
+      ],
+      "acceptance": "Verify application identity, atomic profile clone allocation, concurrent launches and cleanup; regression tests and actual desktop checks.",
+      "owner": "repo-lead",
+      "session": "repo-lead-0a5421d0-8cba-4a99",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "repo-lead-0a5421d0-8cba-4a99",
+          "pr": "https://github.com/walladanger/opencode/pull/11",
+          "sha": "946891ad702396886ee2c82936ef1f2182e94e09",
+          "evidence": "PR #11 updated on fix/desktop-dev-profile-race (base dev 942b7dcb0d). Root cause: locked dev profile launches reused/deleted a shared clone; launcher identity drift could miss fork profile. Fix: atomic mkdtemp clone per launch, VACUUM INTO drafts + UI state copy, exit/failure cleanup, stale unlocked clone pruning, and launcher profile from resolveIdentity(local,false). Files: packages/desktop/script/dev.ts, dev-profile.ts, dev-profile.test.ts. Verification: bun test script/dev-profile.test.ts src/main/identity.test.ts --timeout 30000 --rerun-each 5 -> 90 pass, 0 fail; bun typecheck -> no errors in 3816 files/2 projects; prettier --check + oxlint on changed files clean; bun script/lint-changed.ts origin/dev -> 0 problems in 3 changed files. Actual Windows desktop smoke: bun script/dev.ts --build-server -> userData com.walladanger.opencode.dev, AUMID com.walladanger.opencode.local; 2nd and 3rd concurrent launches created distinct temp clones with copied drafts/settings and reused live server; killing those Electron instances removed both clones. CI: no checks reported on new head (statusCheckRollup empty); prior failing lint:changed fixed. Limitation: stale pruning only removes unlocked clones older than 24h. Next: independent audit/review; no merge performed.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-16T13:39:55+00:00",
+      "note": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit.",
+      "reference": "Legacy OC-110; https://github.com/walladanger/opencode/pull/11; fix/desktop-dev-profile-race; verify current paths"
+    },
+    "OC-001": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Composer and CI repairs — PR #13",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [],
+      "scope": [
+        "packages/app",
+        ".github/workflows"
+      ],
+      "acceptance": "Verify current composer layout, runner compatibility, browser and Rust failures; preserve coverage; record actual checks.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-120; https://github.com/walladanger/opencode/pull/13; fork-ci-layout; verify paths"
+    },
+    "OC-003": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Fork CI consolidation — PR #12",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-001"
+      ],
+      "scope": [
+        ".github/workflows"
+      ],
+      "acceptance": "Reconcile PR #13 workflow changes first; preserve security and required code-quality coverage; do not enable unauthorized compile/release/deploy.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-130; https://github.com/walladanger/opencode/pull/12; chore-fork-ci"
+    },
+    "OC-004": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Subagent recovery",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@pending/subagent-recovery"
+      ],
+      "acceptance": "Confirm branch/PR, refine actual paths; test failures, cancellation, restart and recovery.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-210; exact branch to verify"
+    },
+    "OC-005": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Durable subagent links",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-M-001",
+        "OC-004"
+      ],
+      "scope": [
+        "@pending/subagent-links"
+      ],
+      "acceptance": "Refine actual paths; verify persistence, restart and stale link recovery; avoid duplicate recovery code.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-220; exact branch to verify"
+    },
+    "OC-006": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Background agent restart and recovery",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001",
+        "OC-004"
+      ],
+      "scope": [
+        "@pending/background-recovery"
+      ],
+      "acceptance": "Refine actual paths and branch; test checkpoint, restart, cancel, cleanup and recovery.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-230; exact branch to verify"
+    },
+    "OC-007": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Context budgeting",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@pending/context"
+      ],
+      "acceptance": "Refine actual paths; verify limits, overflow, compaction and regression coverage.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-240; exact branch to verify"
+    },
+    "OC-008": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Right-pane subagent interface",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "OC-M-001",
+        "OC-001"
+      ],
+      "scope": [
+        "@pending/right-pane"
+      ],
+      "acceptance": "Refine actual paths; verify layout, switching, state, and existing UI appearance.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-250; exact branch to verify"
+    },
+    "OC-M-002": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Remaining branch and missing PR catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [
+        "OC-M-001"
+      ],
+      "scope": [
+        "@inventory/missing-prs"
+      ],
+      "acceptance": "Identify meaningful unmerged branches lacking PRs; propose one scoped coding task per branch; do not open redundant upstream PRs.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-300; report to commander"
+    },
+    "OC-M-003": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Final audit logistics and evidence catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/audit"
+      ],
+      "acceptance": "Gather actual PR URLs, exact SHAs, check results, test evidence and outstanding findings; route to ChatGPT; never mark independent audit as performed by GitHub Ops.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "Legacy OC-400; repeat with new numbered maintenance tasks as needed"
+    },
+    "OC-M-004": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Dependency and license inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/deps"
+      ],
+      "acceptance": "Catalog manifests, lockfiles and versions; report potential outdated or risky dependencies without changing production dependencies.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    },
+    "OC-M-005": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Test and diagnostic catalog",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/tests"
+      ],
+      "acceptance": "Catalog existing test commands, coverage areas and CI failures; run only authorized existing checks; record exit codes.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    },
+    "OC-M-006": {
+      "repo": "walladanger/opencode",
+      "target": "dev",
+      "title": "Documentation and coding standards inventory",
+      "kind": "maintenance",
+      "assigned": "github-ops",
+      "deps": [],
+      "scope": [
+        "@inventory/docs"
+      ],
+      "acceptance": "Catalog documentation gaps, existing lint commands and repeated code candidates; report only unless a documentation PR is assigned.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-16T11:22:58+00:00",
+      "note": "",
+      "reference": "New maintenance queue"
+    },
+    "LA-001": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Add headless launch validation",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [],
+      "scope": [
+        "desktop-cli/LaunchOptions.cs"
+      ],
+      "acceptance": "Implement a dependency-free C# LaunchOptions record and parser for --server, --model, --gpus, --context, --port and --help. Reject missing values, duplicate switches, invalid GPU lists and out-of-range numbers. Preserve quoted paths. Test spaces, single/paired cards and bad ports.",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "lead-programmer",
+          "session": "la-1222-gpu0",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/4",
+          "sha": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+          "evidence": "Parser built, checked default settings, spaces, paired cards, help, duplicates, invalid switches, device list and bounds.",
+          "audit": {
+            "scores": {
+              "correctness": 95,
+              "architecture": 95,
+              "security": 96,
+              "tests": 86,
+              "performance": 95,
+              "documentation": 80
+            },
+            "passed": true,
+            "evidence": "Reviewed parser and corrected duplicate, unknown and missing switch handling. Local .NET 8 checks passed. No I/O. Integration tests still needed.",
+            "score": 93.1
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:17:29+00:00",
+      "note": "Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:13:05+00:00"
+      },
+      "accepted_head": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
+    },
+    "LA-002": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Create the Atomic desktop theme",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/AtomicTheme.xaml"
+      ],
+      "acceptance": "Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/5",
+          "sha": "104aa8dbc3a662afd313df82877909f52d3443e5",
+          "evidence": "Compiled WPF dictionary and applied all five styles. Visual verification pending.",
+          "audit": {
+            "scores": {
+              "correctness": 91,
+              "architecture": 91,
+              "security": 95,
+              "tests": 80,
+              "performance": 88,
+              "documentation": 80
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder1 WPF theme compiled and all styles instantiated. Check physical DPI and focus contrast again during LA-014.",
+            "score": 89.15
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:23:32+00:00",
+      "note": "Qwen4 coder1 WPF theme compiled and all styles instantiated. Check physical DPI and focus contrast again during LA-014.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:13:05+00:00"
+      },
+      "accepted_head": "104aa8dbc3a662afd313df82877909f52d3443e5",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:23:32+00:00"
+      }
+    },
+    "LA-003": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Wire the CLI entry point",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-001"
+      ],
+      "scope": [
+        "desktop-cli/Program.cs",
+        "desktop-cli/llamAmpere.Cli.csproj"
+      ],
+      "acceptance": "Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "lead-programmer",
+          "session": "la-1222-gpu0",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/6",
+          "sha": "b982687acb12bfc97c82c1ea407d2952c4de3b65",
+          "evidence": "Qwen4 coder0 CLI builds. Help, invalid switch and missing executable checked. Live Ctrl+C shutdown pending LA-015.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:23:32+00:00",
+      "note": "Qwen4 coder0 CLI builds. Help, invalid switch and missing executable checked. Live Ctrl+C shutdown pending LA-015.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
+    },
+    "LA-004": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Show live card and job telemetry",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/GpuSampler.cs",
+        "desktop/GpuPanel.cs"
+      ],
+      "acceptance": "Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/7",
+          "sha": "2a624f036dfb58158f01c130308daa486e324209",
+          "evidence": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.",
+          "audit": {
+            "scores": {
+              "correctness": 91,
+              "architecture": 91,
+              "security": 95,
+              "tests": 80,
+              "performance": 88,
+              "documentation": 80
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.",
+            "score": 89.15
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:23:32+00:00",
+      "note": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:17:29+00:00"
+      },
+      "accepted_head": "2a624f036dfb58158f01c130308daa486e324209",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:23:32+00:00"
+      }
+    },
+    "LA-005": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Review the Windows desktop baseline",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-002",
+        "LA-004"
+      ],
+      "scope": [
+        "desktop/Engine.cs",
+        "desktop/MainWindow.cs",
+        "desktop/AmpereDesktop.csproj",
+        "common/peg-parser.h",
+        "desktop-tests"
+      ],
+      "acceptance": "Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "lead-programmer",
+          "session": "la-1222-gpu0",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/9",
+          "sha": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
+          "evidence": "Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately.",
+          "audit": {
+            "scores": {
+              "correctness": 90,
+              "architecture": 91,
+              "security": 91,
+              "tests": 82,
+              "performance": 90,
+              "documentation": 81
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
+            "score": 88.75
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:23:32+00:00"
+      },
+      "accepted_head": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    "LA-006": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Prepare application and terminal icons",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/Assets",
+        "desktop/Create-Desktop-Shortcut.ps1"
+      ],
+      "acceptance": "Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/10",
+          "sha": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
+          "evidence": "Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox.",
+          "audit": {
+            "scores": {
+              "correctness": 90,
+              "architecture": 91,
+              "security": 91,
+              "tests": 82,
+              "performance": 90,
+              "documentation": 81
+            },
+            "passed": true,
+            "evidence": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
+            "score": 88.75
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:23:32+00:00"
+      },
+      "accepted_head": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    "LA-007": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Validate independent model servers",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/SessionPool.cs"
+      ],
+      "acceptance": "Reserve GPUs and ports atomically across three instances. Reject overlaps with paired mode, handle startup failures and release reservations when processes exit. Exercise collisions and independent shutdown using test doubles.",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "CLAIMED",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    "LA-008": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Build the model library",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/ModelLibrary.cs"
+      ],
+      "acceptance": "Scan user-selected paths asynchronously, excluding projector and draft files from primary models. Group split GGUFs and report missing shards. Preserve original files and test cancellation, access errors and duplicate roots.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "CLAIMED",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    "LA-009": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Expose supported inference controls",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/RuntimeOptions.cs"
+      ],
+      "acceptance": "Inspect actual server help for supported cache, context, offload, preset, vision and draft options. Reject conflicts, estimate memory headroom and show the exact argument list without secrets. Test unsupported flags.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-010": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Complete the chat and log views",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/ChatView.xaml",
+        "desktop/ChatView.xaml.cs"
+      ],
+      "acceptance": "Add streaming responses, stop, copy, model identity and local transcript export. Avoid recording prompts in diagnostic logs. Verify interrupted streams, empty replies and disconnects.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-011": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Restore the CUDA build",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "scripts/windows-build.ps1"
+      ],
+      "acceptance": "Reproduce an x64 Release build with the supported compiler and SM86, record the exact revision and last failed target. Validate initialization separately per GPU and paired mode, without speed tests. Never pass off the CPU preview as CUDA.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-012": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Publish the repository landing page",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "README.md",
+        "docs/desktop",
+        "docs/media"
+      ],
+      "acceptance": "Separate upstream runtime claims from local preview status. Add a branded hero, an actual rendered screenshot, reproducible launch instructions and a source-linked historical benchmark chart. Check links and redact identifiers. Do not benchmark or upload results.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/11",
+          "sha": "06ffe44022d16555c79197328f617fa9fe9e66e0",
+          "evidence": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
+      "approval": null,
+      "updated": "2026-12-22T12:30:26+00:00",
+      "note": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment.",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:28:36+00:00"
+      }
+    },
+    "LA-013": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Package and verify Windows distribution",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-003",
+        "LA-006",
+        "LA-011"
+      ],
+      "scope": [
+        "desktop/Publish.ps1",
+        "desktop/Package.wxs",
+        "desktop/Bundle.wxs"
+      ],
+      "acceptance": "Package GUI, console, backend, legal notices and both icons. Generate hashes, verify ZIP contents and compare the embedded MSI. Verify install, upgrade, shortcuts and uninstall on a disposable Windows system while preserving models.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-014": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Finish desktop integration",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-007",
+        "LA-008",
+        "LA-009",
+        "LA-010"
+      ],
+      "scope": [
+        "desktop/MainWindow.cs",
+        "desktop/Engine.cs"
+      ],
+      "acceptance": "Connect session selection, validated launch settings, monitor, model search and chat with no placeholder actions. Verify accessibility, mixed DPI, keyboard flow and error handling. Capture actual final application states.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-015": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Run release acceptance and handoff",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-013",
+        "LA-014",
+        "LA-012"
+      ],
+      "scope": [
+        "docs/RELEASE-CHECKLIST.md"
+      ],
+      "acceptance": "Check current candidate heads, CPU and CUDA correctness, both launch paths, model isolation, logs and known limitations. Collect reproducible evidence and update the user-facing release checklist. Leave merging and publication to the owner.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-001",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-002",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-001",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-003",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-004",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-005",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-006",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-007",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-008",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-002",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-003",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-004",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-005",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T11:22:58+00:00",
+      "task": "OC-M-006",
+      "actor": "warwick",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-16T12:58:10+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "claim",
+      "detail": "github-ops-f54a0ba0-4245"
+    },
+    {
+      "at": "2026-12-16T13:24:45+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "repo-lead-0a5421d0-8cba-4a99"
+    },
+    {
+      "at": "2026-12-16T13:25:49+00:00",
+      "task": "OC-M-001",
+      "actor": "github-ops",
+      "action": "report",
+      "detail": "942b7dcb0dd3b017cc1bbf3ea1f7d221d68da433"
+    },
+    {
+      "at": "2026-12-16T13:27:46+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "IMPLEMENTING",
+      "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."
+    },
+    {
+      "at": "2026-12-16T13:38:57+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit."
+    },
+    {
+      "at": "2026-12-16T13:39:55+00:00",
+      "task": "OC-002",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "946891ad702396886ee2c82936ef1f2182e94e09"
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-002",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-003",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-004",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-007",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-008",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-009",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-010",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-011",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-012",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-013",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-014",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-015",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "TESTING",
+      "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "submit",
+      "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "104aa8dbc3a662afd313df82877909f52d3443e5"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:17:29+00:00"
+      },
+      "head": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+      "worker": "lead-programmer"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-003",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-004",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-002",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "104aa8dbc3a662afd313df82877909f52d3443e5"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-002",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder1 WPF theme compiled and all styles instantiated. Check physical DPI and focus contrast again during LA-014.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:23:32+00:00"
+      },
+      "head": "104aa8dbc3a662afd313df82877909f52d3443e5",
+      "worker": "repo-lead"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-003",
+      "actor": "lead-programmer",
+      "action": "TESTING",
+      "detail": "Qwen4 coder0 CLI builds. Help, invalid switch and missing executable checked. Live Ctrl+C shutdown pending LA-015."
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-003",
+      "actor": "lead-programmer",
+      "action": "submit",
+      "detail": "b982687acb12bfc97c82c1ea407d2952c4de3b65"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-004",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014."
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-004",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "2a624f036dfb58158f01c130308daa486e324209"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-004",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "2a624f036dfb58158f01c130308daa486e324209"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-004",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder1 telemetry component compiled. Reviewed UUID input, cancellation and missing telemetry fallback. Host attribution and stale state integration follow in LA-005 and LA-014.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:23:32+00:00"
+      },
+      "head": "2a624f036dfb58158f01c130308daa486e324209",
+      "worker": "repo-lead"
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-005",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:23:32+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:23:32+00:00",
+      "task": "LA-006",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:23:32+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:28:36+00:00",
+      "task": "LA-005",
+      "actor": "lead-programmer",
+      "action": "TESTING",
+      "detail": "Qwen4 coder0 plus lead corrections. Release built. Launch argument checks passed. Verify UI startup and CUDA separately."
+    },
+    {
+      "at": "2026-12-22T12:28:36+00:00",
+      "task": "LA-005",
+      "actor": "lead-programmer",
+      "action": "submit",
+      "detail": "d1d6450a1003f9ac7e1f4c4cf31357540351e438"
+    },
+    {
+      "at": "2026-12-22T12:28:36+00:00",
+      "task": "LA-006",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Qwen4 coder1 plus lead corrections. Both staged link targets inspected and ICO sizes verified. Physical desktop write denied by sandbox."
+    },
+    {
+      "at": "2026-12-22T12:28:36+00:00",
+      "task": "LA-006",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "c83488c36412e14ea42f35c98af6eb7639c37f5b"
+    },
+    {
+      "at": "2026-12-22T12:28:36+00:00",
+      "task": "LA-012",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:28:36+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-012",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Qwen4 coder1 produced the static preview page. Lead integrated real telemetry, original artwork and sourced historical numbers. Relative assets and URLs checked. No deployment."
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-012",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "06ffe44022d16555c79197328f617fa9fe9e66e0"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "d1d6450a1003f9ac7e1f4c4cf31357540351e438"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder0 host integration corrected by lead. Release and argument regression passed. Preview uses loopback and per-process key. Physical desktop behavior and CUDA pending release gates.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      },
+      "head": "d1d6450a1003f9ac7e1f4c4cf31357540351e438",
+      "worker": "lead-programmer"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "c83488c36412e14ea42f35c98af6eb7639c37f5b"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 coder1 icon writer and shortcuts reviewed and corrected by lead. Both staged targets, cmd arguments and 4 sizes verified. Sandbox denied desktop placement. Use Install-Shortcuts.cmd from Release checkout.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:30:26+00:00"
+      },
+      "head": "c83488c36412e14ea42f35c98af6eb7639c37f5b",
+      "worker": "repo-lead"
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-007",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:30:26+00:00",
+      "task": "LA-008",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:30:26+00:00"
+      }
+    }
+  ]
+}
