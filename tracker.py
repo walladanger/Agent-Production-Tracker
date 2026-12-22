@@ -31,6 +31,11 @@ def add(s,id,repo,title,kind,deps,scope,acceptance,actor='warwick',target='dev')
     assigned='github-ops' if kind=='maintenance' else ('repo-lead' if int(id.rsplit('-',1)[1])%2==0 else 'lead-programmer')
     s['tasks'][id]={'repo':repo,'target':target,'title':title,'kind':kind,'assigned':assigned,'deps':deps,'scope':scope,'acceptance':acceptance,'owner':None,'session':None,'status':'READY','candidates':[],'approval':None,'updated':now(),'note':''}
     event(s,id,actor,'add')
+def plan_step(s,id,actor,repo,title,kind,deps,scope,acceptance,target):
+    require(actor=='chatgpt','Only the lead can plan')
+    add(s,id,repo,title,kind,deps,scope,acceptance,actor,target)
+    task(s,id)['lead_review']=True
+
 def allocate(s,id,actor,repo,title,lane,deps,scope,acceptance,target):
     # id is a project prefix for this command, e.g. OC; allocation occurs inside transaction.
     require(re.fullmatch(r'[A-Z][A-Z0-9]*',id),'Project prefix required')
@@ -53,14 +58,57 @@ def task(s,id):
 def owns(x,actor,session): require(x['owner']==actor and x['session']==session and bool(session),'Current owner/session required')
 def overlaps(a,b):
     return a['repo'].casefold()==b['repo'].casefold() and any(x==y or x=='*' or y=='*' or x.startswith(y.rstrip('/')+'/') or y.startswith(x.rstrip('/')+'/') for x in a['scope'] for y in b['scope'])
-def claim(s,id,actor,session):
+def claim(s,id,actor,session,model='',harness=''):
     x=task(s,id); require(actor==x['assigned'],'Wrong lane: '+x['assigned']); require(bool(session.strip()),'Session required')
     require(x['status'] in {'READY','REOPENED'} and x['owner'] is None,'Already reserved or not ready')
     require(all(s['tasks'][d]['status']=='DONE' for d in x['deps']),'Dependencies incomplete')
     require(not any(v.startswith('@pending/') for v in x['scope']),'Scope must be verified and refined before claim')
     require(not any(k!=id and v['owner']==actor and v['status'] in {'CLAIMED','IMPLEMENTING','TESTING'} for k,v in s['tasks'].items()),'Finish or hand off active coding task first')
     require(not any(k!=id and v['owner'] and v['status'] in ACTIVE and overlaps(x,v) for k,v in s['tasks'].items()),'Overlapping active scope')
+    if x.get('lead_review'):
+        require(model.strip() and harness.strip(),'Use claim-work with model and harness')
+        require(id==eligible(s,x['repo'],actor)[0],'Claim the lowest eligible task')
     x.update(owner=actor,session=session,status='CLAIMED'); event(s,id,actor,'claim',session)
+    if x.get('lead_review'):
+        x['claim_record']=stamp(x,actor,session,model,harness)
+        s['history'][-1]['identity']=x['claim_record']
+        x.pop('signoff',None)
+
+def stamp(x,actor,session,model,harness):
+    return dict(actor=actor,session=session,model=model,harness=harness,at=x['updated'])
+
+def eligible(s,repo,actor):
+    ids=[]
+    for k,x in s['tasks'].items():
+        if not x.get('lead_review') or x['repo']!=repo or x['assigned']!=actor: continue
+        if x['owner'] or x['status'] not in {'READY','REOPENED'}: continue
+        if any(v.startswith('@pending/') for v in x['scope']): continue
+        if any(s['tasks'][d]['status']!='DONE' for d in x['deps']): continue
+        if any(v['owner'] and v['status'] in ACTIVE and overlaps(x,v) for v in s['tasks'].values()): continue
+        ids.append(k)
+    require(ids,'No eligible work in this repository and lane')
+    return sorted(ids,key=lambda k:(int(k.rsplit('-',1)[1]),k))
+
+def claim_work(s,repo,actor,session,model,harness):
+    id=eligible(s,repo,actor)[0]
+    claim(s,id,actor,session,model,harness)
+    return id
+
+def signoff(s,id,actor,sha,session,model,harness,summary):
+    x=task(s,id)
+    require(x.get('lead_review') and actor=='chatgpt' and x['status']=='REVIEW','Lead review required')
+    require(all(v.strip() for v in (session,model,harness,summary)), 'Identity and summary required')
+    c=candidate(x,sha)
+    require(not c.get('superseded') and c['audit'] and c['audit']['passed'],'Passing current audit required')
+    require(all(v.get('superseded') or v['audit'] for v in x['candidates']),'Review every candidate first')
+    x.update(status='DONE',note=summary,accepted_head=sha)
+    event(s,id,actor,'signoff',summary)
+    x['signoff']=stamp(x,actor,session,model,harness)
+    s['history'][-1].update(identity=x['signoff'],head=sha,worker=c['actor'])
+
+def identity(data):
+    return ' · '.join(str(data[k]) for k in ('actor','model','harness','session','at')) if data else 'pending'
+
 def claim_next(s,actor,session):
     require(actor in CODERS|{'github-ops'},'Unknown worker')
     for id in sorted(s['tasks']):
@@ -123,12 +171,13 @@ def audit(s,id,actor,sha,scores,passed,evidence):
     c=candidate(x,sha); require(not c.get('superseded'),'Superseded candidate is historical'); c['audit']={'scores':scores,'passed':passed,'evidence':evidence,'score':round(sum(scores[k]*w for k,w in WEIGHTS.items())/100,3)}; x.update(approval=None,status='REVIEW'); event(s,id,actor,'audit',sha)
 def rank(x): return sorted([c for c in x['candidates'] if not c.get('superseded') and c['audit'] and c['audit']['passed']],key=lambda c:-c['audit']['score'])
 def approve(s,id,actor,sha,evidence):
+    require(not task(s,id).get('lead_review'),'Use signoff for reviewed plans')
     x=task(s,id); require(actor=='warwick' and evidence.strip(),'Commander approval and evidence required'); require(x['status']=='REVIEW','Not in review')
     require(all(c['audit'] is not None for c in x['candidates'] if not c.get('superseded')),'Audit every competing candidate first')
     r=rank(x); require(r and any(c['sha']==sha and c['audit']['score']==r[0]['audit']['score'] for c in r),'Select highest scoring eligible candidate; request a combined candidate if needed')
     x.update(approval={'sha':sha,'actor':actor,'evidence':evidence,'at':now()},status='MERGE_READY'); event(s,id,actor,'approve',sha)
 def finish(s,id,actor,sha,merge_sha,evidence):
-    x=task(s,id); require(actor=='warwick' and x['status']=='MERGE_READY' and x['approval']['sha']==sha,'Approved candidate required')
+    x=task(s,id); require(not x.get('lead_review'),'Use signoff for lead-reviewed plans'); require(actor=='warwick' and x['status']=='MERGE_READY' and x['approval']['sha']==sha,'Approved candidate required')
     require(re.fullmatch(r'[0-9a-f]{40}',merge_sha) and evidence.strip(),'Integrated revision and verification evidence required')
     
     if candidate(x,sha)['pr'] is None: require(merge_sha==sha,'Read-only report: verify original source snapshot, not a merge')
@@ -148,6 +197,9 @@ def render(s,p):
         lines=['# '+filename.removesuffix('.md').replace('-',' ').title(),'','Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.py.','']
         for id,x in sorted(s['tasks'].items()):
             if x['kind']!=kind: continue
+            if x.get('lead_review'):
+                lines += [f'### {id} — {x["title"]}',f'- [{"x" if x["owner"] else " "}] Claim — {identity(x.get("claim_record") if x["owner"] else None)} · {display_status(s,x)} · {x["assigned"]}',f'- [{"x" if x["status"]=="DONE" else " "}] Lead completion — {identity(x.get("signoff") if x["status"]=="DONE" else None)}',f'- Repository {x["repo"]} · {x["target"]} · {", ".join(x["scope"])} · Requires {", ".join(x["deps"]) or "none"}',x['acceptance'],x.get('reference',''),x['note'] or 'Awaiting evidence','']
+                continue
             lines += [f'### {id} — {x["title"]}',f'- [{"x" if x["owner"] else " "}] Claim — {x["owner"] or "unassigned"} · {display_status(s,x)} · lane {x["assigned"]}',f'- [{"x" if x["status"]=="DONE" else " "}] Done',f'- Repository: {x["repo"]}; scope: {", ".join(x["scope"])}; dependencies: {", ".join(x["deps"]) or "none"}',f'- Acceptance: {x["acceptance"]}',f'- Reference: {x.get("reference","none")}',f'- Latest evidence: {x["note"] or "none"}','']
         (p/filename).write_text('\n'.join(lines),encoding='utf-8')
     lines=['# Independent review queue','','Score excludes speed. Gate failures disqualify. All competing candidates preserved.','']
@@ -241,7 +293,10 @@ def main():
         q=sub.add_parser(name)
         for a in args:q.add_argument(a)
         return q
+    cmd('claim-work','repo','actor','session','model','harness')
+    cmd('signoff','id','actor','sha','session','model','harness','summary')
     cmd('init','seed'); cmd('list'); cmd('duplicates'); cmd('metrics'); cmd('serve','port'); cmd('inspect-pr','id','sha'); cmd('report','id','actor','session','sha','evidence'); cmd('show','id'); cmd('export','directory'); cmd('stalled','hours'); cmd('claim','id','actor','session'); cmd('claim-next','actor','session'); cmd('refine','id','actor','scope','acceptance','reference'); cmd('progress','id','actor','session','status','note'); cmd('release','id','actor','reason').add_argument('--new-owner'); cmd('reopen','id','actor','reason'); cmd('submit','id','actor','session','pr','sha','evidence').add_argument('--competing',action='store_true'); cmd('audit','id','actor','sha','scores','gate','evidence'); cmd('approve','id','actor','sha','evidence'); cmd('finish','id','actor','sha','merge_sha','evidence'); cmd('add','id','actor','repo','title','kind','deps','scope','acceptance').add_argument('--target',required=True); cmd('allocate','id','actor','repo','title','lane','deps','scope','acceptance').add_argument('--target',required=True)
+    cmd('plan-step','id','actor','repo','title','kind','deps','scope','acceptance').add_argument('--target',required=True)
     a=p.parse_args(); v=vars(a).copy(); remote=v.pop('remote'); c=v.pop('cmd')
     try:
         if c=='init': initialize(remote,json.loads(pathlib.Path(a.seed).read_text(encoding='utf-8'))); print('Initialized'); return
@@ -257,9 +312,9 @@ def main():
             else: print(json.dumps([{ 'id':k,'status':display_status(s,x),'owner':x['owner'],'assigned':x['assigned'],'title':x['title']} for k,x in s['tasks'].items()],indent=2))
             return
         if c=='audit': v['scores']=json.loads(pathlib.Path(a.scores[1:]).read_text(encoding='utf-8') if a.scores.startswith('@') else a.scores); require(v.pop('gate') in {'pass','fail'},'Gate must be pass or fail'); v['passed']=a.gate=='pass'
-        if c in {'add','allocate'}: v['deps']=[x.strip() for x in a.deps.split(',') if x.strip()]
-        if c in {'add','allocate','refine'}: v['scope']=[x.strip() for x in a.scope.split(',') if x.strip()]
-        if c=='claim-next': c='claim_next'
+        if c in {'add','allocate','plan-step'}: v['deps']=[x.strip() for x in a.deps.split(',') if x.strip()]
+        if c in {'add','allocate','refine','plan-step'}: v['scope']=[x.strip() for x in a.scope.split(',') if x.strip()]
+        if c in ('claim-next','claim-work','plan-step'): c=c.replace('-','_')
         # Function argument names deliberately match CLI except id and new_owner already normalized.
         s=transact(remote,lambda s:globals()[c](s,**v)); print(json.dumps({'id':s['history'][-1]['task'],**s['tasks'][s['history'][-1]['task']]},indent=2))
     except (RuleError,ValueError,KeyError) as e: p.exit(2,'BLOCKED: '+str(e)+'\n')
