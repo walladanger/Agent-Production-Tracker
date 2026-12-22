@@ -2,6 +2,126 @@
 
 Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.py.
 
+### LA-001 — Add headless launch validation
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:13:05+00:00 · CLAIMED · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop-cli/LaunchOptions.cs · Requires none
+Implement a dependency-free C# LaunchOptions record and parser for --server, --model, --gpus, --context, --port and --help. Reject missing values, duplicate switches, invalid GPU lists and out-of-range numbers. Preserve quoted paths. Test spaces, single/paired cards and bad ports.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-002 — Create the Atomic desktop theme
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:13:05+00:00 · CLAIMED · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/AtomicTheme.xaml · Requires none
+Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-003 — Wire the CLI entry point
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop-cli/Program.cs, desktop-cli/llamAmpere.Cli.csproj · Requires LA-001
+Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-004 — Show live card and job telemetry
+- [ ] Claim — pending · READY · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/GpuSampler.cs, desktop/GpuPanel.cs · Requires none
+Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-005 — Review the Windows desktop baseline
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/Engine.cs, desktop/MainWindow.cs, desktop/AmpereDesktop.csproj, common/peg-parser.h, desktop-tests · Requires LA-002, LA-004
+Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-006 — Prepare application and terminal icons
+- [ ] Claim — pending · READY · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/Assets, desktop/Create-Desktop-Shortcut.ps1 · Requires none
+Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-007 — Validate independent model servers
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/SessionPool.cs · Requires LA-005
+Reserve GPUs and ports atomically across three instances. Reject overlaps with paired mode, handle startup failures and release reservations when processes exit. Exercise collisions and independent shutdown using test doubles.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-008 — Build the model library
+- [ ] Claim — pending · WAITING · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/ModelLibrary.cs · Requires LA-005
+Scan user-selected paths asynchronously, excluding projector and draft files from primary models. Group split GGUFs and report missing shards. Preserve original files and test cancellation, access errors and duplicate roots.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-009 — Expose supported inference controls
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/RuntimeOptions.cs · Requires LA-005
+Inspect actual server help for supported cache, context, offload, preset, vision and draft options. Reject conflicts, estimate memory headroom and show the exact argument list without secrets. Test unsupported flags.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-010 — Complete the chat and log views
+- [ ] Claim — pending · WAITING · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/ChatView.xaml, desktop/ChatView.xaml.cs · Requires LA-005
+Add streaming responses, stop, copy, model identity and local transcript export. Avoid recording prompts in diagnostic logs. Verify interrupted streams, empty replies and disconnects.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-011 — Restore the CUDA build
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · scripts/windows-build.ps1 · Requires LA-005
+Reproduce an x64 Release build with the supported compiler and SM86, record the exact revision and last failed target. Validate initialization separately per GPU and paired mode, without speed tests. Never pass off the CPU preview as CUDA.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-012 — Publish the repository landing page
+- [ ] Claim — pending · READY · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · README.md, docs/desktop, docs/media · Requires none
+Separate upstream runtime claims from local preview status. Add a branded hero, an actual rendered screenshot, reproducible launch instructions and a source-linked historical benchmark chart. Check links and redact identifiers. Do not benchmark or upload results.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-013 — Package and verify Windows distribution
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/Publish.ps1, desktop/Package.wxs, desktop/Bundle.wxs · Requires LA-003, LA-006, LA-011
+Package GUI, console, backend, legal notices and both icons. Generate hashes, verify ZIP contents and compare the embedded MSI. Verify install, upgrade, shortcuts and uninstall on a disposable Windows system while preserving models.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-014 — Finish desktop integration
+- [ ] Claim — pending · WAITING · repo-lead
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · desktop/MainWindow.cs, desktop/Engine.cs · Requires LA-007, LA-008, LA-009, LA-010
+Connect session selection, validated launch settings, monitor, model search and chat with no placeholder actions. Verify accessibility, mixed DPI, keyboard flow and error handling. Capture actual final application states.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
+### LA-015 — Run release acceptance and handoff
+- [ ] Claim — pending · WAITING · lead-programmer
+- [ ] Lead completion — pending
+- Repository walladanger/llamAmpere · main · docs/RELEASE-CHECKLIST.md · Requires LA-013, LA-014, LA-012
+Check current candidate heads, CPU and CUDA correctness, both launch paths, model isolation, logs and known limitations. Collect reproducible evidence and update the user-facing release checklist. Leave merging and publication to the owner.
+Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
+Awaiting evidence
+
 ### OC-001 — Composer and CI repairs — PR #13
 - [ ] Claim — unassigned · READY · lane lead-programmer
 - [ ] Done

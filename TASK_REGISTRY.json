@@ -320,6 +320,376 @@
       "updated": "2026-12-16T11:22:58+00:00",
       "note": "",
       "reference": "New maintenance queue"
+    },
+    "LA-001": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Add headless launch validation",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [],
+      "scope": [
+        "desktop-cli/LaunchOptions.cs"
+      ],
+      "acceptance": "Implement a dependency-free C# LaunchOptions record and parser for --server, --model, --gpus, --context, --port and --help. Reject missing values, duplicate switches, invalid GPU lists and out-of-range numbers. Preserve quoted paths. Test spaces, single/paired cards and bad ports.",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "CLAIMED",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    "LA-002": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Create the Atomic desktop theme",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/AtomicTheme.xaml"
+      ],
+      "acceptance": "Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "CLAIMED",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    "LA-003": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Wire the CLI entry point",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-001"
+      ],
+      "scope": [
+        "desktop-cli/Program.cs",
+        "desktop-cli/llamAmpere.Cli.csproj"
+      ],
+      "acceptance": "Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-004": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Show live card and job telemetry",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/GpuSampler.cs",
+        "desktop/GpuPanel.cs"
+      ],
+      "acceptance": "Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-005": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Review the Windows desktop baseline",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-002",
+        "LA-004"
+      ],
+      "scope": [
+        "desktop/Engine.cs",
+        "desktop/MainWindow.cs",
+        "desktop/AmpereDesktop.csproj",
+        "common/peg-parser.h",
+        "desktop-tests"
+      ],
+      "acceptance": "Port the existing local preview, review the parser compatibility change, and wire the theme and GPU panel. Verify loopback-only operation, profile loading, file selectors and process ownership. Build Release and run argument regression tests.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-006": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Prepare application and terminal icons",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "desktop/Assets",
+        "desktop/Create-Desktop-Shortcut.ps1"
+      ],
+      "acceptance": "Create distinct original GUI and terminal icons in ICO format, including 16, 32, 48 and 256 px. Create two user desktop links, preserve unrelated shortcuts and ensure the CLI opens in a usable console. Inspect icon headers and link targets.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-007": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Validate independent model servers",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/SessionPool.cs"
+      ],
+      "acceptance": "Reserve GPUs and ports atomically across three instances. Reject overlaps with paired mode, handle startup failures and release reservations when processes exit. Exercise collisions and independent shutdown using test doubles.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-008": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Build the model library",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/ModelLibrary.cs"
+      ],
+      "acceptance": "Scan user-selected paths asynchronously, excluding projector and draft files from primary models. Group split GGUFs and report missing shards. Preserve original files and test cancellation, access errors and duplicate roots.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-009": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Expose supported inference controls",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/RuntimeOptions.cs"
+      ],
+      "acceptance": "Inspect actual server help for supported cache, context, offload, preset, vision and draft options. Reject conflicts, estimate memory headroom and show the exact argument list without secrets. Test unsupported flags.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-010": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Complete the chat and log views",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "desktop/ChatView.xaml",
+        "desktop/ChatView.xaml.cs"
+      ],
+      "acceptance": "Add streaming responses, stop, copy, model identity and local transcript export. Avoid recording prompts in diagnostic logs. Verify interrupted streams, empty replies and disconnects.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-011": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Restore the CUDA build",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-005"
+      ],
+      "scope": [
+        "scripts/windows-build.ps1"
+      ],
+      "acceptance": "Reproduce an x64 Release build with the supported compiler and SM86, record the exact revision and last failed target. Validate initialization separately per GPU and paired mode, without speed tests. Never pass off the CPU preview as CUDA.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-012": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Publish the repository landing page",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [],
+      "scope": [
+        "README.md",
+        "docs/desktop",
+        "docs/media"
+      ],
+      "acceptance": "Separate upstream runtime claims from local preview status. Add a branded hero, an actual rendered screenshot, reproducible launch instructions and a source-linked historical benchmark chart. Check links and redact identifiers. Do not benchmark or upload results.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-013": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Package and verify Windows distribution",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-003",
+        "LA-006",
+        "LA-011"
+      ],
+      "scope": [
+        "desktop/Publish.ps1",
+        "desktop/Package.wxs",
+        "desktop/Bundle.wxs"
+      ],
+      "acceptance": "Package GUI, console, backend, legal notices and both icons. Generate hashes, verify ZIP contents and compare the embedded MSI. Verify install, upgrade, shortcuts and uninstall on a disposable Windows system while preserving models.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-014": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Finish desktop integration",
+      "kind": "code",
+      "assigned": "repo-lead",
+      "deps": [
+        "LA-007",
+        "LA-008",
+        "LA-009",
+        "LA-010"
+      ],
+      "scope": [
+        "desktop/MainWindow.cs",
+        "desktop/Engine.cs"
+      ],
+      "acceptance": "Connect session selection, validated launch settings, monitor, model search and chat with no placeholder actions. Verify accessibility, mixed DPI, keyboard flow and error handling. Capture actual final application states.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+    },
+    "LA-015": {
+      "repo": "walladanger/llamAmpere",
+      "target": "main",
+      "title": "Run release acceptance and handoff",
+      "kind": "code",
+      "assigned": "lead-programmer",
+      "deps": [
+        "LA-013",
+        "LA-014",
+        "LA-012"
+      ],
+      "scope": [
+        "docs/RELEASE-CHECKLIST.md"
+      ],
+      "acceptance": "Check current candidate heads, CPU and CUDA correctness, both launch paths, model isolation, logs and known limitations. Collect reproducible evidence and update the user-facing release checklist. Leave merging and publication to the owner.",
+      "owner": null,
+      "session": null,
+      "status": "READY",
+      "candidates": [],
+      "approval": null,
+      "updated": "2026-12-22T12:13:05+00:00",
+      "note": "",
+      "lead_review": true,
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
     }
   },
   "history": [
@@ -462,6 +832,139 @@
       "actor": "repo-lead",
       "action": "submit",
       "detail": "946891ad702396886ee2c82936ef1f2182e94e09"
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-002",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-003",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-004",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-005",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-006",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-007",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-008",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-009",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-010",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-011",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-012",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-013",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-014",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-015",
+      "actor": "chatgpt",
+      "action": "add",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:13:05+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:13:05+00:00"
+      }
     }
   ]
 }

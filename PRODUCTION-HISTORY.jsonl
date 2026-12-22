@@ -18,3 +18,20 @@
 {"at": "2026-12-16T13:27:46+00:00", "task": "OC-002", "actor": "repo-lead", "action": "IMPLEMENTING", "detail": "Verified PR #11 head 04a98b018e68a8346fb7c5ca858028956c1a9416; identity/dev-profile tests pass 14/14. Found temp clone dirs leak; adding exit cleanup, stale pruning, and concurrent-launch tests."}
 {"at": "2026-12-16T13:38:57+00:00", "task": "OC-002", "actor": "repo-lead", "action": "TESTING", "detail": "Implemented exit cleanup, atomic cloning with fresh dirs, stale unlocked clone pruning, and tests. Targeted tests 18 pass (rerun-each 5: 90 pass); desktop typecheck passes; prettier/oxlint/lint-changed clean. Windows desktop check verified com.walladanger.opencode.dev profile + local AUMID, 3 concurrent launches gave 2 distinct temp clones and cleanup removed both on exit."}
 {"at": "2026-12-16T13:39:55+00:00", "task": "OC-002", "actor": "repo-lead", "action": "submit", "detail": "946891ad702396886ee2c82936ef1f2182e94e09"}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-001", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-002", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-003", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-004", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-005", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-006", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-007", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-008", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-009", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-010", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-011", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-012", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-013", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-014", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-015", "actor": "chatgpt", "action": "add", "detail": ""}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-001", "actor": "lead-programmer", "action": "claim", "detail": "la-1222-gpu0", "identity": {"actor": "lead-programmer", "session": "la-1222-gpu0", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder0", "at": "2026-12-22T12:13:05+00:00"}}
+{"at": "2026-12-22T12:13:05+00:00", "task": "LA-002", "actor": "repo-lead", "action": "claim", "detail": "la-1222-gpu1", "identity": {"actor": "repo-lead", "session": "la-1222-gpu1", "model": "Qwen4-35B-A3B Q4_K_M", "harness": "Unsloth MCP stdio / coder1", "at": "2026-12-22T12:13:05+00:00"}}
