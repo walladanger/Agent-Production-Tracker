@@ -6,6 +6,8 @@ Central repository: [walladanger/Agent-Production-Tracker](https://github.com/wa
 
 ![Command structure](visuals/command-structure.svg)
 
+Create a tailored step with `plan-step <id> chatgpt <owner/repo> <title> code <comma-deps> <comma-paths> <acceptance> --target main`. See [the mandatory worker loop](AGENTS.md#repository-specific-production-contract). New plans use an audited lead sign-off. This records acceptance separately from merging.
+
 ## Live production control
 
 | View | Purpose |
@@ -44,7 +46,7 @@ Open http://127.0.0.1:8765. The dashboard refreshes from the remote state every 
 
 ## Agents and quality
 
-Repo Lead handles even IDs, Lead Programmer odd IDs; GitHub Ops handles M-series IDs. Stable project prefixes let one queue serve multiple repositories. Only Warwick can authorize reassignment, reopen, final selection/merge or integration recording. ChatGPT provides independent audit. A reservation is not a decision about code quality. If competing implementations already exist, preserve both in separate PRs and audit every current candidate. Failed required tests, material security defects and broken functionality disqualify a candidate. Speed earns zero points.
+Repo Lead handles even IDs, Lead Programmer odd IDs; GitHub Ops handles M-series IDs. Stable project prefixes let one queue serve multiple repositories. Warwick retains reassignment, reopen, merge and integration authority. Lead sign-off applies to new plan steps. ChatGPT provides independent audit. A reservation is not a decision about code quality. If competing implementations already exist, preserve both in separate PRs and audit every current candidate. Failed required tests, material security defects and broken functionality disqualify a candidate. Speed earns zero points.
 
 | Criterion | Weight |
 |---|---:|
