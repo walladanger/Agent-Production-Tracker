@@ -7,3 +7,9 @@ Score excludes speed. Gate failures disqualify. All competing candidates preserv
 
 ## OC-002 — REVIEW
 - https://github.com/walladanger/opencode/pull/11 `946891ad702396886ee2c82936ef1f2182e94e09` — repo-lead — pending audit
+
+## LA-001 — DONE
+- https://github.com/walladanger/llamAmpere/pull/4 `4efa407bdfee423df247d75b7f0971e536d0be3e` — lead-programmer — 93.1
+
+## LA-002 — REVIEW
+- https://github.com/walladanger/llamAmpere/pull/5 `104aa8dbc3a662afd313df82877909f52d3443e5` — repo-lead — pending audit

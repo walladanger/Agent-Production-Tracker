@@ -334,11 +334,34 @@
       "acceptance": "Implement a dependency-free C# LaunchOptions record and parser for --server, --model, --gpus, --context, --port and --help. Reject missing values, duplicate switches, invalid GPU lists and out-of-range numbers. Preserve quoted paths. Test spaces, single/paired cards and bad ports.",
       "owner": "lead-programmer",
       "session": "la-1222-gpu0",
-      "status": "CLAIMED",
-      "candidates": [],
+      "status": "DONE",
+      "candidates": [
+        {
+          "actor": "lead-programmer",
+          "session": "la-1222-gpu0",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/4",
+          "sha": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+          "evidence": "Parser built, checked default settings, spaces, paired cards, help, duplicates, invalid switches, device list and bounds.",
+          "audit": {
+            "scores": {
+              "correctness": 95,
+              "architecture": 95,
+              "security": 96,
+              "tests": 86,
+              "performance": 95,
+              "documentation": 80
+            },
+            "passed": true,
+            "evidence": "Reviewed parser and corrected duplicate, unknown and missing switch handling. Local .NET 8 checks passed. No I/O. Integration tests still needed.",
+            "score": 93.1
+          },
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
-      "note": "",
+      "updated": "2026-12-22T12:17:29+00:00",
+      "note": "Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.",
       "lead_review": true,
       "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
       "claim_record": {
@@ -347,6 +370,14 @@
         "model": "Qwen4-35B-A3B Q4_K_M",
         "harness": "Unsloth MCP stdio / coder0",
         "at": "2026-12-22T12:13:05+00:00"
+      },
+      "accepted_head": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+      "signoff": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:17:29+00:00"
       }
     },
     "LA-002": {
@@ -362,11 +393,22 @@
       "acceptance": "Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.",
       "owner": "repo-lead",
       "session": "la-1222-gpu1",
-      "status": "CLAIMED",
-      "candidates": [],
+      "status": "REVIEW",
+      "candidates": [
+        {
+          "actor": "repo-lead",
+          "session": "la-1222-gpu1",
+          "pr": "https://github.com/walladanger/llamAmpere/pull/5",
+          "sha": "104aa8dbc3a662afd313df82877909f52d3443e5",
+          "evidence": "Compiled WPF dictionary and applied all five styles. Visual verification pending.",
+          "audit": null,
+          "competing": false,
+          "superseded": false
+        }
+      ],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
-      "note": "",
+      "updated": "2026-12-22T12:17:29+00:00",
+      "note": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed.",
       "lead_review": true,
       "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
       "claim_record": {
@@ -391,15 +433,22 @@
         "desktop-cli/llamAmpere.Cli.csproj"
       ],
       "acceptance": "Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
+      "owner": "lead-programmer",
+      "session": "la-1222-gpu0",
+      "status": "CLAIMED",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
+      "updated": "2026-12-22T12:17:29+00:00",
       "note": "",
       "lead_review": true,
-      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
     },
     "LA-004": {
       "repo": "walladanger/llamAmpere",
@@ -413,15 +462,22 @@
         "desktop/GpuPanel.cs"
       ],
       "acceptance": "Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.",
-      "owner": null,
-      "session": null,
-      "status": "READY",
+      "owner": "repo-lead",
+      "session": "la-1222-gpu1",
+      "status": "CLAIMED",
       "candidates": [],
       "approval": null,
-      "updated": "2026-12-22T12:13:05+00:00",
+      "updated": "2026-12-22T12:17:29+00:00",
       "note": "",
       "lead_review": true,
-      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead."
+      "reference": "Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.",
+      "claim_record": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
     },
     "LA-005": {
       "repo": "walladanger/llamAmpere",
@@ -964,6 +1020,85 @@
         "model": "Qwen4-35B-A3B Q4_K_M",
         "harness": "Unsloth MCP stdio / coder1",
         "at": "2026-12-22T12:13:05+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "TESTING",
+      "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "lead-programmer",
+      "action": "submit",
+      "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "TESTING",
+      "detail": "Self-review returned a revised proposal. Windows .NET 8 smoke checks passed."
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-002",
+      "actor": "repo-lead",
+      "action": "submit",
+      "detail": "104aa8dbc3a662afd313df82877909f52d3443e5"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "audit",
+      "detail": "4efa407bdfee423df247d75b7f0971e536d0be3e"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-001",
+      "actor": "chatgpt",
+      "action": "signoff",
+      "detail": "Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.",
+      "identity": {
+        "actor": "chatgpt",
+        "session": "la-1222-review",
+        "model": "ChatGPT",
+        "harness": "Codex",
+        "at": "2026-12-22T12:17:29+00:00"
+      },
+      "head": "4efa407bdfee423df247d75b7f0971e536d0be3e",
+      "worker": "lead-programmer"
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-003",
+      "actor": "lead-programmer",
+      "action": "claim",
+      "detail": "la-1222-gpu0",
+      "identity": {
+        "actor": "lead-programmer",
+        "session": "la-1222-gpu0",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder0",
+        "at": "2026-12-22T12:17:29+00:00"
+      }
+    },
+    {
+      "at": "2026-12-22T12:17:29+00:00",
+      "task": "LA-004",
+      "actor": "repo-lead",
+      "action": "claim",
+      "detail": "la-1222-gpu1",
+      "identity": {
+        "actor": "repo-lead",
+        "session": "la-1222-gpu1",
+        "model": "Qwen4-35B-A3B Q4_K_M",
+        "harness": "Unsloth MCP stdio / coder1",
+        "at": "2026-12-22T12:17:29+00:00"
       }
     }
   ]

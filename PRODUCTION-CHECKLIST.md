@@ -3,23 +3,23 @@
 Generated from TASK_REGISTRY.json. Do not edit checkboxes directly; use tracker.py.
 
 ### LA-001 — Add headless launch validation
-- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:13:05+00:00 · CLAIMED · lead-programmer
-- [ ] Lead completion — pending
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:13:05+00:00 · DONE · lead-programmer
+- [x] Lead completion — chatgpt · ChatGPT · Codex · la-1222-review · 2026-12-22T12:17:29+00:00
 - Repository walladanger/llamAmpere · main · desktop-cli/LaunchOptions.cs · Requires none
 Implement a dependency-free C# LaunchOptions record and parser for --server, --model, --gpus, --context, --port and --help. Reject missing values, duplicate switches, invalid GPU lists and out-of-range numbers. Preserve quoted paths. Test spaces, single/paired cards and bad ports.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Awaiting evidence
+Qwen4 Q4 coder0 supplied the parser. Lead corrected validation and verified the compiled parser. No security findings. PR #4 awaits owner merge. CLI integration follows.
 
 ### LA-002 — Create the Atomic desktop theme
-- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:13:05+00:00 · CLAIMED · repo-lead
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:13:05+00:00 · REVIEW · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/AtomicTheme.xaml · Requires none
 Build a standalone WPF ResourceDictionary with keyed window, card, pill, badge and keyboard focus styles. Follow Atomic ink surfaces and one blue accent with restrained shadcn spacing and separators. Verify all resources resolve, contrast and high DPI.
 Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, retest and submit a scoped PR with evidence. Report blockers and security concerns to the lead.
-Awaiting evidence
+Self-review returned a revised proposal. Windows .NET 8 smoke checks passed.
 
 ### LA-003 — Wire the CLI entry point
-- [ ] Claim — pending · WAITING · lead-programmer
+- [x] Claim — lead-programmer · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder0 · la-1222-gpu0 · 2026-12-22T12:17:29+00:00 · CLAIMED · lead-programmer
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop-cli/Program.cs, desktop-cli/llamAmpere.Cli.csproj · Requires LA-001
 Link the reviewed Engine and parser into a console application. Support start, Ctrl+C and health errors without opening WPF. Test help, nonzero exit on invalid input and owned-process cleanup.
@@ -27,7 +27,7 @@ Base ec6e0ae · Inspect the current diff and prerequisites. Self-review, fix, re
 Awaiting evidence
 
 ### LA-004 — Show live card and job telemetry
-- [ ] Claim — pending · READY · repo-lead
+- [x] Claim — repo-lead · Qwen4-35B-A3B Q4_K_M · Unsloth MCP stdio / coder1 · la-1222-gpu1 · 2026-12-22T12:17:29+00:00 · CLAIMED · repo-lead
 - [ ] Lead completion — pending
 - Repository walladanger/llamAmpere · main · desktop/GpuSampler.cs, desktop/GpuPanel.cs · Requires none
 Read nvidia-smi using invariant culture and bounded cancellation. Match jobs by UUID, label model, process ID, current task and last update. Render VRAM, GPU activity, watts, temperature and missing values. Test idle, stopped and stale workers.
